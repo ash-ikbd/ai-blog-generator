@@ -1,4 +1,3 @@
-
 import React, { useState } from 'react';
 import type { GeneratedContent } from '../../types';
 import Button from '../common/Button';
@@ -42,7 +41,7 @@ const Step5Review: React.FC<Step5Props> = ({ content, onReset }) => {
   return (
     <div className="p-4 sm:p-8">
       <div className="flex justify-between items-center mb-6">
-        <h2 className="text-3xl font-bold text-sky-400">Your Generated Blog Post</h2>
+        <h2 className="text-3xl font-bold text-sky-400">Generation Complete!</h2>
         <Button onClick={onReset} variant="primary">Start New Post</Button>
       </div>
 
@@ -55,12 +54,20 @@ const Step5Review: React.FC<Step5Props> = ({ content, onReset }) => {
             )}
             <div className="prose prose-invert max-w-none bg-slate-900/50 p-6 rounded-lg border border-slate-700">
                 <div className="flex justify-end">
-                    <CopyButton textToCopy={content.blogPost} />
+                    <CopyButton textToCopy={`# ${content.title}\n\n${content.blogPost}`} />
                 </div>
+                <h1 className="text-4xl font-extrabold text-slate-100 mb-4 not-prose">{content.title}</h1>
                  <div dangerouslySetInnerHTML={{ __html: renderMarkdown(content.blogPost) }} />
             </div>
         </div>
         <div className="lg:col-span-1 space-y-6">
+            <div className="bg-slate-900/50 p-4 rounded-lg border border-slate-700">
+                <h3 className="font-bold text-lg text-sky-500 mb-2">SEO Keywords</h3>
+                 <div className="flex justify-end mb-2">
+                    <CopyButton textToCopy={content.keywords} />
+                </div>
+                <p className="text-slate-300 text-sm">{content.keywords}</p>
+            </div>
             <div className="bg-slate-900/50 p-4 rounded-lg border border-slate-700">
                 <h3 className="font-bold text-lg text-sky-500 mb-2">SEO Meta Description</h3>
                  <div className="flex justify-end mb-2">

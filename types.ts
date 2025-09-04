@@ -1,4 +1,3 @@
-
 import type { GroundingChunk } from "@google/genai";
 
 export interface FormData {
@@ -12,7 +11,9 @@ export interface FormData {
 }
 
 export interface GeneratedContent {
+  title: string;
   blogPost: string;
+  keywords: string;
   metaDescription: string;
   imageAltText: string;
   image: string | null;
