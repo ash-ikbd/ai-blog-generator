@@ -1,0 +1,5 @@
+{
+  "name": "AI Blog Post Generator",
+  "description": "A sophisticated application that leverages Google Gemini AI models to produce exceptionally natural, human-like blog content with custom images.",
+  "requestFramePermissions": []
+}
